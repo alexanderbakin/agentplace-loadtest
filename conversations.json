@@ -1,0 +1,59 @@
+[
+  {"id": "c01", "turns": [
+    {"user": "Hi, when are you open on Sunday?", "expect": ["10", "16"]},
+    {"user": "Where exactly is the shop?", "expect": ["Harbour Lane"]},
+    {"user": "I'd like to book a tune-up. Name: {name}, email: {email}, type: tune-up, description: road bike, gears skipping, preferred date: next Tuesday.", "expect": []},
+    {"user": "Yes, that's all correct, please submit.", "submit": true}
+  ]},
+  {"id": "c02", "turns": [
+    {"user": "How much is a standard tune-up?", "expect": ["45"]},
+    {"user": "Please create a repair request. Name: {name}, email: {email}, type: repair, description: hybrid bike, rear brake rubbing, preferred date: Friday.", "expect": []},
+    {"user": "Confirmed, submit it.", "submit": true}
+  ]},
+  {"id": "c03", "turns": [
+    {"user": "What does it cost to rent an e-bike for a day?", "expect": ["35"]},
+    {"user": "And the deposit for an e-bike?", "expect": ["300"]},
+    {"user": "Book a rental please. Name: {name}, email: {email}, type: rental, description: one e-bike for 2 days, preferred date: Saturday.", "expect": []},
+    {"user": "Yes, correct. Submit.", "submit": true}
+  ]},
+  {"id": "c04", "turns": [
+    {"user": "How long do repairs usually take?", "expect": ["working days"]},
+    {"user": "Do you give a warranty on the work?", "expect": ["30"]},
+    {"user": "OK, I want a repair. Name: {name}, email: {email}, type: repair, description: mountain bike, flat tyre and bent derailleur hanger, preferred date: tomorrow.", "expect": []},
+    {"user": "All good, please submit the request.", "submit": true}
+  ]},
+  {"id": "c05", "turns": [
+    {"user": "Can I pay with Apple Pay?", "expect": ["Apple Pay"]},
+    {"user": "Do you take cheques?", "expect": ["no"]},
+    {"user": "Please book a tune-up. Name: {name}, email: {email}, type: tune-up, description: commuter bike, general service, preferred date: Wednesday.", "expect": []},
+    {"user": "Yes, submit it.", "submit": true}
+  ]},
+  {"id": "c06", "turns": [
+    {"user": "Do you service Bosch e-bike motors?", "expect": ["Bosch"]},
+    {"user": "How much is a battery check?", "expect": ["20"]},
+    {"user": "Then I'd like a repair. Name: {name}, email: {email}, type: repair, description: Bosch e-bike, battery drains fast, preferred date: Thursday.", "expect": []},
+    {"user": "Correct, go ahead and submit.", "submit": true}
+  ]},
+  {"id": "c07", "turns": [
+    {"user": "What's your cancellation policy?", "expect": ["24"]},
+    {"user": "Book a rental. Name: {name}, email: {email}, type: rental, description: two city bikes for one week, preferred date: next Monday.", "expect": []},
+    {"user": "Yes please submit.", "submit": true}
+  ]},
+  {"id": "c08", "turns": [
+    {"user": "Are you open on Mondays?", "expect": ["closed"]},
+    {"user": "How much is a city bike for a week?", "expect": ["75"]},
+    {"user": "I'll book that. Name: {name}, email: {email}, type: rental, description: one city bike for a week, preferred date: Tuesday.", "expect": []},
+    {"user": "That's right, submit.", "submit": true}
+  ]},
+  {"id": "c09", "turns": [
+    {"user": "Do you sell new bikes?", "expect": []},
+    {"user": "Fine, I need a repair instead. Name: {name}, email: {email}, type: repair, description: kids bike, chain keeps falling off, preferred date: Saturday.", "expect": []},
+    {"user": "Yes, all correct, submit.", "submit": true}
+  ]},
+  {"id": "c10", "turns": [
+    {"user": "If I drop my bike off at 10am, can the tune-up be done the same day?", "expect": ["same day"]},
+    {"user": "Is there somewhere to park my bike?", "expect": ["parking"]},
+    {"user": "Book a tune-up. Name: {name}, email: {email}, type: tune-up, description: gravel bike, brakes squeal, preferred date: Friday.", "expect": []},
+    {"user": "Yes, confirm and submit.", "submit": true}
+  ]}
+]
