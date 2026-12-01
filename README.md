@@ -4,7 +4,9 @@ A baseline load test of an Agentplace AI agent (free model GPT-6 Luna), run thro
 
 **Task:** build an agent with 10 FAQs that collects a test request → script 10 conversations × 5 runs → report latency, error rate and submitted share → propose scaling and monitoring, and state the limits.
 
-Full results: **[REPORT.md](REPORT.md)**
+- **Agent:** https://s0mgr4o7jeax.run.agentplace.io
+- **MCP endpoint:** `https://s0mgr4o7jeax.run.agentplace.io/mcp`
+- **Full results:** [REPORT.md](REPORT.md)
 
 ## Results
 
@@ -30,7 +32,7 @@ Full results: **[REPORT.md](REPORT.md)**
 |---|---|---|
 | 1. Model the system | What is being measured? | Agent = LLM + instructions + tools. Treat it as a stateful API with slow, variable responses → measure percentiles, not averages. |
 | 2. Make it testable | How does `mcp_run.py` know a request succeeded? | Fixed reply `REQUEST SUBMITTED: SC-…` plus a lookup command. Built-in customer records weren't available on this account → used the agent's own key-value store, with a read-back after every write. |
-| 3. Find an interface | How can `mcp_run.py` reach the agent? | Preview requires a signed-in session. Published agents expose MCP ([docs](https://agentplace.io/docs/integrations/connect-other-ai-agents)) → publish only for the test runs and drive load over JSON-RPC (`initialize` → `createSession` → `askAgent`). |
+| 3. Find an interface | How can `mcp_run.py` reach the agent? | Preview requires a signed-in session. Published agents expose MCP ([docs](https://agentplace.io/docs/integrations/connect-other-ai-agents)) → publish the agent and drive load over JSON-RPC (`initialize` → `createSession` → `askAgent`). |
 | 4. Design the load | What traffic, and what to report? | 10 conversations covering all FAQs plus intake. A baseline at concurrency 1, then load at concurrency 10 × 5 waves. Raw JSONL per turn, so every number can be recalculated. |
 | 5. Validate the harness | Are failures real or artefacts of `mcp_run.py`? | The FAQ check rejected correct answers ("two working days" vs "2") → match facts that are phrased consistently. The nudge counter miscounted → count only turns `mcp_run.py` added beyond the script. |
 | 6. Explain the tail | Why is p50 flat while p95 is 12× higher? | Sliced the data by concurrency and by time → slow turns cluster about 60 s apart at 10 in flight → likely a per-minute limit. The misses turned out to be clarifying questions, not errors. |
@@ -41,7 +43,7 @@ Full results: **[REPORT.md](REPORT.md)**
 
 **2. Make it testable.** `mcp_run.py` can't judge free text, so the agent was told to end every successful submission with the exact line `REQUEST SUBMITTED: SC-XXXXXX`, which the script finds with a regular expression. An agent can also claim success without saving anything, so the agent answers `check request SC-…` with `FOUND` or `NOT FOUND`. The platform's built-in customer records couldn't be enabled on this account, so the agent saves requests in its own key-value store and reads each one back before confirming it.
 
-**3. Find an interface.** The chat preview in the editor only works for a signed-in user, so a script can't use it. A published agent also offers an MCP endpoint: a documented API that programs use to talk to the agent, using JSON messages over HTTP. `mcp_run.py` makes three calls: `initialize` opens a connection, `createSession` starts a new chat, and `askAgent` sends one message and returns only when the agent's whole reply is ready. That makes the duration of one `askAgent` call the latency a user would see. The agent was published only while the tests ran and has been unpublished since.
+**3. Find an interface.** The chat preview in the editor only works for a signed-in user, so a script can't use it. A published agent also offers an MCP endpoint: a documented API that programs use to talk to the agent, using JSON messages over HTTP. `mcp_run.py` makes three calls: `initialize` opens a connection, `createSession` starts a new chat, and `askAgent` sends one message and returns only when the agent's whole reply is ready. That makes the duration of one `askAgent` call the latency a user would see. The agent is published publicly, with no sign-in required, so both the chat page and the MCP endpoint are open.
 
 **4. Design the load.** There are 10 scripted conversations. Together their questions cover all 10 FAQs, and each conversation then gives booking details and confirms them. Each run uses a unique name and email, so submissions can't be confused with each other. The baseline sends one conversation at a time, which shows how fast the agent is with no other traffic. The load run sends 10 conversations at once, 5 times in a row: 50 conversations. Every reply is saved as one line of JSON, so every number in the report can be recalculated from the files in `results/`.
 
@@ -51,12 +53,12 @@ Full results: **[REPORT.md](REPORT.md)**
 
 ## Run
 
-Requires Python 3 and the standard library only. The agent must be published; it's currently unpublished, so the endpoint returns 404.
+Requires Python 3 and the standard library only.
 
 Run the load test:
 
 ```bash
-python3 mcp_run.py --host <agent-id>.run.agentplace.io --reps 5 --concurrency 10 --out results/mcp_load.jsonl
+python3 mcp_run.py --host s0mgr4o7jeax.run.agentplace.io --reps 5 --concurrency 10 --out results/mcp_load.jsonl
 ```
 
 Summarise a results file:
